@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Typed from 'typed.js';
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { ChevronDownCircleIcon, FileBadge2 } from 'lucide-react';
+import { ArrowUpRight, ChevronDownCircleIcon, FileBadge2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 
 
@@ -214,223 +214,244 @@ const Home = () => {
           <ChevronDownCircleIcon className="up-down-continuous absolute rounded-full bottom-0 left-[45%] md:left-[47.98%] size-10 md:size-16" />
         </div>
 
-        <div className="w-full pt-12 pb-36 px-4 moving-grid bg-center bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_0.7px,transparent_1px)] bg-[size:290px_260px] bg-repeat">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl bg-gradient-to-r from-blue-500 to-pink-500 text-transparent bg-clip-text inline-block uppercase">Some Of My Recent Personal Projects</h2>
+        <div className="w-full max-w-6xl mx-auto pt-16 pb-32 px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 border-b border-white/10 pb-6">
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-blue-400 font-medium mb-2">Selected Work</p>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-white">
+                Flagship Projects
+              </h2>
+            </div>
+            <p className="text-sm text-secondary-foreground/60 max-w-md">
+              Production systems, developer tooling, and interactive platforms engineered for performance and real-world use.
+            </p>
           </div>
 
-          <div className="flex flex-col gap-14 mt-10">
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/code-to-play.jpg"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-cover"
-                alt="code-to-play" />
+          <div className="flex flex-col gap-12">
+            {/* Flagship 1: Next Oral */}
+            <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-7 hover:border-white/20 transition-colors">
+              <div className="lg:col-span-6 overflow-hidden rounded-xl border border-white/10 bg-black/40">
+                <img
+                  src="/images/next-oral.png"
+                  className="w-full h-[280px] sm:h-[340px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  alt="Next Oral dental clinic management platform"
+                />
+              </div>
 
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">Code To Play</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  Code to Play gamifies your coding experience by unlocking fun mini-games
-                  as you write code. Every 100 lines unlocks 5 plays across all games.
-                  Track your progress, compete against your high scores, and take fun
-                  breaks without leaving VS Code.
-                </p>
-                <div className="flex gap-2 flex-wrap  *:text-xs!">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['typescript']} w-fit`}>Typescript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['javaScript']} w-fit`}>JavaScript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['html']} w-fit`}>HTML</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['vsix']} w-fit`}>VSIX</span>
+              <div className="lg:col-span-6 flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full">
+                    Full-Stack SaaS
+                  </span>
+                  <span className="text-xs text-secondary-foreground/50">Production</span>
                 </div>
 
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/code-to-play">View Source code</a>
-                  </Button>
-                  <Button asChild variant={"outline"} className="flex-1 py-6 bg-transparent rounded-full ">
-                    <a target="_blank" rel="noopener" href="https://open-vsx.org/extension/morse-code/code-to-play">Visit Marketplace</a>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Next Oral</h3>
+
+                <div className="space-y-2.5 text-sm text-secondary-foreground/75 leading-relaxed">
+                  <p>
+                    <strong className="text-white/90 font-medium">Problem:</strong> Dental clinics needed a unified system to replace fragmented spreadsheets for bookings, patient records, treatments, and billing.
+                  </p>
+                  <p>
+                    <strong className="text-white/90 font-medium">Architecture:</strong> Built as a type-safe monorepo with Next.js, tRPC, and ZeroDB, containerized with Docker and served behind Caddy.
+                  </p>
+                  <p>
+                    <strong className="text-white/90 font-medium">Outcome:</strong> Streamlined end-to-end clinic operations with real-time scheduling and reliable payment tracking.
+                  </p>
+                </div>
+
+                <div className="flex gap-2 flex-wrap pt-1">
+                  {['TypeScript', 'Next.js', 'tRPC', 'Docker', 'ZeroDB', 'Turborepo', 'Caddy'].map((tech) => (
+                    <span key={tech} className="px-2.5 py-1 rounded-md text-xs bg-white/5 border border-white/10 text-secondary-foreground/80">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <Button asChild className="rounded-full bg-white text-black hover:bg-white/90 px-6">
+                    <a target="_blank" rel="noopener" href="https://nextoral.com" className="flex items-center gap-1.5">
+                      Visit Website <ArrowUpRight className="size-4" />
+                    </a>
                   </Button>
                 </div>
               </div>
-            </div>
+            </article>
 
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/next-oral.png"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-cover"
-                alt="next oral" />
+            {/* Flagship 2: Code To Play */}
+            <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-7 hover:border-white/20 transition-colors">
+              <div className="lg:col-span-6 lg:order-2 overflow-hidden rounded-xl border border-white/10 bg-black/40">
+                <img
+                  src="/images/code-to-play.jpg"
+                  className="w-full h-[280px] sm:h-[340px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  alt="Code To Play VS Code extension"
+                />
+              </div>
 
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">Next Oral</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  Next Oral is a platform that helps dental clinics manage Bookings, Appointments, Patients, Treatments and Payments easily and efficiently.
-                </p>
-                <div className="flex gap-2 flex-wrap *:text-xs!">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['typescript']} w-fit`}>Typescript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['next']} w-fit`}>Next Js</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['trpc']} w-fit`}>tRPC</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['docker']} w-fit`}>Docker</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['zerodb']} w-fit`}>Zero</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['turbo']} w-fit`}>Turbo</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['next']} w-fit`}>Caddy</span>
+              <div className="lg:col-span-6 lg:order-1 flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 px-3 py-1 rounded-full">
+                    Developer Tooling
+                  </span>
+                  <span className="text-xs text-secondary-foreground/50">Open VSX</span>
                 </div>
 
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://nextoral.com">Visit Website</a>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Code To Play</h3>
+
+                <div className="space-y-2.5 text-sm text-secondary-foreground/75 leading-relaxed">
+                  <p>
+                    <strong className="text-white/90 font-medium">Problem:</strong> Developers lose focus switching contexts during short breaks, while long coding sessions can feel monotonous.
+                  </p>
+                  <p>
+                    <strong className="text-white/90 font-medium">Architecture:</strong> A VS Code extension tracking editor line-count milestones to unlock embedded mini-games and local high-score state inside the IDE.
+                  </p>
+                  <p>
+                    <strong className="text-white/90 font-medium">Outcome:</strong> Published on Open VSX, turning every 100 lines of code into 5 earned game plays without leaving the editor.
+                  </p>
+                </div>
+
+                <div className="flex gap-2 flex-wrap pt-1">
+                  {['TypeScript', 'JavaScript', 'HTML', 'VSIX'].map((tech) => (
+                    <span key={tech} className="px-2.5 py-1 rounded-md text-xs bg-white/5 border border-white/10 text-secondary-foreground/80">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex gap-3 flex-wrap pt-2">
+                  <Button asChild className="rounded-full bg-white text-black hover:bg-white/90 px-6">
+                    <a target="_blank" rel="noopener" href="https://open-vsx.org/extension/morse-code/code-to-play" className="flex items-center gap-1.5">
+                      Marketplace <ArrowUpRight className="size-4" />
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" className="rounded-full bg-transparent border-white/20 hover:bg-white/10 px-6">
+                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/code-to-play">
+                      Source Code
+                    </a>
                   </Button>
                 </div>
               </div>
+            </article>
 
-            </div>
+            {/* Flagship 3: How the Internet Works */}
+            <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-7 hover:border-white/20 transition-colors">
+              <div className="lg:col-span-6 overflow-hidden rounded-xl border border-white/10 bg-black/40">
+                <img
+                  src="/images/how-the-internet-works.png"
+                  className="w-full h-[280px] sm:h-[340px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  alt="How the Internet Works interactive network visualizer"
+                />
+              </div>
 
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/how-the-internet-works.png"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-cover"
-                alt="next oral" />
-
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">How the Internet Works</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  A platform that uses visual approach to explain how the internet works and how data move within and across networks.
-                  It also to convert IP and Mac Address to binary explaining how it works along the way.
-                </p>
-                <div className="flex gap-2 flex-wrap *:text-xs!">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['typescript']} w-fit`}>Typescript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['vite']} w-fit`}>Vite</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['react']} w-fit`}>React</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['tailwind']} w-fit`}>Tailwind CSS</span>
+              <div className="lg:col-span-6 flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 px-3 py-1 rounded-full">
+                    Interactive Education
+                  </span>
+                  <span className="text-xs text-secondary-foreground/50">Web App</span>
                 </div>
 
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://how-the-internet-works.vercel.app">Visit Live Demo</a>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">How the Internet Works</h3>
+
+                <div className="space-y-2.5 text-sm text-secondary-foreground/75 leading-relaxed">
+                  <p>
+                    <strong className="text-white/90 font-medium">Problem:</strong> Networking concepts like packet routing, IP addressing, and binary conversion are abstract and hard to grasp from static text.
+                  </p>
+                  <p>
+                    <strong className="text-white/90 font-medium">Architecture:</strong> Built with React, TypeScript, and Vite to render step-by-step data movement across networks alongside live IP/MAC-to-binary converters.
+                  </p>
+                  <p>
+                    <strong className="text-white/90 font-medium">Outcome:</strong> Gives learners an interactive visual sandbox to inspect how packets and addresses behave in real time.
+                  </p>
+                </div>
+
+                <div className="flex gap-2 flex-wrap pt-1">
+                  {['TypeScript', 'React', 'Vite', 'Tailwind CSS'].map((tech) => (
+                    <span key={tech} className="px-2.5 py-1 rounded-md text-xs bg-white/5 border border-white/10 text-secondary-foreground/80">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex gap-3 flex-wrap pt-2">
+                  <Button asChild className="rounded-full bg-white text-black hover:bg-white/90 px-6">
+                    <a target="_blank" rel="noopener" href="https://how-the-internet-works.vercel.app" className="flex items-center gap-1.5">
+                      Live Demo <ArrowUpRight className="size-4" />
+                    </a>
                   </Button>
-                  <Button asChild variant={"outline"} className="flex-1 py-6 bg-transparent rounded-full ">
-                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/network-explorer">View Source code</a>
+                  <Button asChild variant="outline" className="rounded-full bg-transparent border-white/20 hover:bg-white/10 px-6">
+                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/network-explorer">
+                      Source Code
+                    </a>
                   </Button>
                 </div>
               </div>
+            </article>
+          </div>
 
-            </div>
-
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/react-smart-snippets.jpg"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-cover"
-                alt="react next js smart snippets" />
-
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">React Smart Snippets</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  A collection of reusable React and Next JS components and hooks designed to streamline development with context awareness and enhance developer experience.
-                </p>
-                <div className="flex gap-2 flex-wrap *:text-xs">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['typescript']} w-fit`}>Typescript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['javaScript']} w-fit text-secondary`}>JavaScript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['vsix']} w-fit`}>VSIX</span>
+          {/* Other Notable Projects */}
+          <div className="mt-20">
+            <h3 className="text-xl font-semibold text-white mb-6">More Projects</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.02] p-5 hover:border-white/20 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-lg font-medium text-white">React Smart Snippets</h4>
+                    <span className="text-[11px] text-secondary-foreground/50">VSIX</span>
+                  </div>
+                  <p className="text-sm text-secondary-foreground/70 mb-4">
+                    Context-aware React & Next.js component and hook snippets built to speed up everyday IDE workflows.
+                  </p>
                 </div>
-
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/react-next-js-snippets">View Source code</a>
-                  </Button>
-                  <Button asChild variant={"outline"} className="flex-1 py-6 bg-transparent rounded-full ">
-                    <a target="_blank" rel="noopener" href="https://open-vsx.org/extension/morse-code/react-next-js-smart-snippets">Visit Marketplace</a>
-                  </Button>
+                <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+                  <a target="_blank" rel="noopener" href="https://open-vsx.org/extension/morse-code/react-next-js-smart-snippets" className="text-blue-400 hover:underline flex items-center gap-1">
+                    Marketplace <ArrowUpRight className="size-3.5" />
+                  </a>
+                  <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/react-next-js-snippets" className="text-secondary-foreground/70 hover:text-white">
+                    Source
+                  </a>
                 </div>
               </div>
 
-            </div>
-
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/crypto-to-cash.png"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-cover"
-                alt="crypto to cash" />
-
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">Crypto To Cash</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  A platform that converts crypto currencies like (ETH, BTC, BNB) into its equivalent in fiat currencies like (GHS, EURO, USD, NGN). It uses coin gecko api to fetch for live currency values.
-                </p>
-                <div className="flex gap-2 flex-wrap *:text-xs">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['typescript']} w-fit`}>Typescript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['node.js']} w-fit text-secondary`}>Node Js</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['next']} w-fit`}>Next Js</span>
+              <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.02] p-5 hover:border-white/20 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-lg font-medium text-white">Crypto To Cash</h4>
+                    <span className="text-[11px] text-secondary-foreground/50">Next.js</span>
+                  </div>
+                  <p className="text-sm text-secondary-foreground/70 mb-4">
+                    Real-time converter for ETH, BTC, and BNB into fiat currencies (GHS, EUR, USD, NGN) powered by CoinGecko API.
+                  </p>
                 </div>
-
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/crypto-to-cash">View Source code</a>
-                  </Button>
-                  <Button asChild variant={"outline"} className="flex-1 py-6 bg-transparent rounded-full ">
-                    <a target="_blank" rel="noopener" href="https://crypto-to-cash-sigma.vercel.app/">View Demo</a>
-                  </Button>
+                <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+                  <a target="_blank" rel="noopener" href="https://crypto-to-cash-sigma.vercel.app/" className="text-blue-400 hover:underline flex items-center gap-1">
+                    Live Demo <ArrowUpRight className="size-3.5" />
+                  </a>
+                  <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/crypto-to-cash" className="text-secondary-foreground/70 hover:text-white">
+                    Source
+                  </a>
                 </div>
               </div>
 
-            </div>
-
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/everno.png"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-cover"
-                alt="everno" />
-
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">Everno</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  An interactive data visualization dashboard aimed at simplifying the use of dashboard and visualization tools by giving you the needed and most basic features.
-                </p>
-                <div className="flex gap-2 flex-wrap *:text-xs!">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['next']} shadow-sm shadow-slate-600 w-fit`}>Next Js</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['typescript']} w-fit`}>Typescript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['javaScript']} w-fit text-secondary`}>JavaScript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['css']} w-fit`}>CSS</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['html']} w-fit`}>HTML</span>
+              <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.02] p-5 hover:border-white/20 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-lg font-medium text-white">Everno</h4>
+                    <span className="text-[11px] text-secondary-foreground/50">Next.js</span>
+                  </div>
+                  <p className="text-sm text-secondary-foreground/70 mb-4">
+                    Minimalist data visualization dashboard focused on clarity and essential analytics without clutter.
+                  </p>
                 </div>
-
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/everno">View Source code</a>
-                  </Button>
-                  <Button asChild variant={"outline"} className="flex-1 py-6 bg-transparent rounded-full ">
-                    <a target="_blank" rel="noopener" href="https://everno.vercel.app/">View Live Demo</a>
-                  </Button>
+                <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+                  <a target="_blank" rel="noopener" href="https://everno.vercel.app/" className="text-blue-400 hover:underline flex items-center gap-1">
+                    Live Demo <ArrowUpRight className="size-3.5" />
+                  </a>
+                  <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/everno" className="text-secondary-foreground/70 hover:text-white">
+                    Source
+                  </a>
                 </div>
               </div>
-
-            </div>
-
-            <div className="flex max-md:flex-col justify-between items-center gap-4">
-              <img src="/images/blog.jpg"
-                data-aos="slide-right"
-                className="rounded-md w-full md:w-[50%] h-[400px] object-"
-                alt="php blog" />
-
-              <div className="flex flex-col max-w-xl" data-aos="slide-left" data-aos-delay="200">
-                <h3 className="text-xl sm:text-2xl md:text-3xl mb-2 drop-shadow-lg drop-shadow-violet-400">Blog</h3>
-                <p className="text-secondary-foreground/70 mb-4 text-sm sm:text-md md:text-lg">
-                  A personal blog built with PHP, featuring a clean design, responsive layout, and easy navigation for sharing thoughts and ideas.
-                </p>
-                <div className="flex gap-2 flex-wrap *:text-xs!">
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['php']} w-fit`}>PHP</span>
-                  <span className="px-2 py-1 rounded-full bg-yellow-400 w-fit text-secondary">JavaScript</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['css']} w-fit`}>CSS</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['html']} w-fit`}>HTML</span>
-                  <span className={`px-2 py-1 rounded-full ${toolsColor['scss']} w-fit`}>SCSS</span>
-                </div>
-
-                <div className="flex gap-2 flex-wrap mt-7">
-                  <Button asChild className="flex-1 text-white py-6 rounded-full bg-gradient-to-r from-blue-700 to-pink-600">
-                    <a target="_blank" rel="noopener" href="https://github.com/Victor-Okenwa/everno">View Source code</a>
-                  </Button>
-                  {/* <Button asChild variant={"outline"} className="flex-1 py-6 bg-transparent rounded-full ">
-                    <a target="_blank" rel="noopener" href="https://marketplace.visualstudio.com/items?itemName=morse-code.react-next-js-smart-snippets">View Live Demo</a>
-                  </Button> */}
-                </div>
-              </div>
-
             </div>
           </div>
         </div>
