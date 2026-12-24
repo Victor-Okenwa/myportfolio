@@ -1,62 +1,107 @@
 import { cn } from '@/lib/utils';
-import { Briefcase, HomeIcon, MenuIcon, QuoteIcon, XIcon } from "lucide-react"
+import { Briefcase, HomeIcon, MenuIcon, QuoteIcon, XIcon } from 'lucide-react';
 import { useApp } from '@/context/app-provider';
 import { Button } from './ui/button';
 import { useState } from 'react';
 
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home', icon: HomeIcon },
+  { id: 'about', label: 'About', href: '#about', icon: QuoteIcon },
+  { id: 'portfolio', label: 'Projects', href: '#portfolio', icon: Briefcase },
+];
+
 const Nav = () => {
-    const { currentSection, setCurrentSection } = useApp();
-    const [navToggle, setNavToggle] = useState(false);
-    const handleNavToggle = () => {
-        navToggle ? setNavToggle(false) : setNavToggle(true);
-    }
+  const { currentSection, setCurrentSection } = useApp();
+  const [navOpen, setNavOpen] = useState(false);
 
-    return (
-        <nav className="w-full flex justify-end md:pr-10 fixed top-0 z-40">
-            <div className={cn("px-4 relative py-2 rounded-s-md max-w-lg w-fit flex", { "bg-primary-foreground/50 backdrop-blur-lg": currentSection !== 'home' })}>
+  const handleSelect = (id: string) => {
+    setCurrentSection(id);
+    setNavOpen(false);
+  };
 
-                <div className="max-md:block md:hidden mr-4">
-                    <Button variant={"ghost"} className="size-fit [&>svg]:size-6" onClick={handleNavToggle}>
-                        <MenuIcon className={cn("transition-transform duration-300 rotateIcon", { "opacity-0 hidden rotateIcon": navToggle })} />
-                        <XIcon className={cn("transition-transform duration-300 rotateIcon", { "opacity-0 rotateIcon hidden": !navToggle })} />
-                    </Button>
-                </div>
+  return (
+    <header className="fixed top-4 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
+      <nav
+        aria-label="Primary Navigation"
+        className={cn(
+          'pointer-events-auto relative flex items-center justify-between md:justify-center rounded-full border border-white/10 px-3 py-1.5 transition-all duration-300',
+          currentSection !== 'home'
+            ? 'bg-black/75 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
+            : 'bg-black/40 backdrop-blur-md'
+        )}
+      >
+        {/* Mobile Brand / Active Label */}
+        <span className="md:hidden pl-3 pr-4 text-xs font-mono uppercase tracking-widest text-white/80">
+          Victor.dev
+        </span>
 
-                <div className={cn("max-md:absolute w-full max-md:h-screen max-md:py-4 transition-all ease-in-out duration-700 max-md:-right-[300px] max-md:top-[60px] max-md:bg-background ", { "max-md:-right-0": navToggle })}>
-                    <ul className="flex max-md:flex-col max-md:gap-5 text-sm [&>li>a]:overflow-hidden [&>li>a]:capitalize [&>li>a]:px-2 [&>li>a]:flex [&>li>a]:items-center [&>li>a]:flex-col [&>li>a>svg]:size-6 [&>li>a>svg]:text-foreground/90 [&>li>a>span]:bg-gradient-to-r [&>li>a>span]:from-blue-500 [&>li>a>span]:to-pink-500 [&>li>a>span]:text-transparent [&>li>a>span]:bg-clip-text [&>li>a>span]:inline-block">
-                        <li className="">
-                            <a href='#home'
-                                className={cn("[&>*]:transition-transform [&>*]:ease-linear [&>*]:duration-300 [&>:*]delay-75",
-                                    { "[&>span]:translate-y-[100%] [&>svg]:translate-y-[50%]": currentSection === 'home' })}
-                                onClick={() => setCurrentSection('home')}>
-                                <HomeIcon />
-                                <span>home</span>
-                            </a>
-                        </li>
-                        <li className="">
-                            <a href='#about'
-                                className={cn("[&>*]:transition-transform [&>*]:ease-linear [&>*]:duration-300 [&>:*]delay-75",
-                                    { "[&>span]:translate-y-[100%] [&>svg]:translate-y-[50%]": currentSection === 'about' })}
-                                onClick={() => setCurrentSection('about')}>
-                                <QuoteIcon />
-                                <span className="">about</span>
-                            </a>
-                        </li>
+        {/* Mobile Menu Toggle */}
+        <div className="md:hidden">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Toggle navigation menu"
+            className="size-9 rounded-full text-white hover:bg-white/10"
+            onClick={() => setNavOpen((prev) => !prev)}
+          >
+            {navOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
+          </Button>
+        </div>
 
-                        <li className="">
-                            <a href='#portfolio'
-                                className={cn("[&>*]:transition-transform [&>*]:ease-linear [&>*]:duration-300 [&>:*]delay-75",
-                                    { "[&>span]:translate-y-[100%] [&>svg]:translate-y-[50%]": currentSection === 'portfolio' })}
-                                onClick={() => setCurrentSection('portfolio')}>
-                                <Briefcase />
-                                <span>portfolio</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div >
-            </div>
-        </nav >
-    )
-}
+        {/* Desktop Links */}
+        <ul className="hidden md:flex items-center gap-1">
+          {NAV_ITEMS.map(({ id, label, href, icon: Icon }) => {
+            const isActive = currentSection === id;
+            return (
+              <li key={id}>
+                <a
+                  href={href}
+                  onClick={() => handleSelect(id)}
+                  className={cn(
+                    'flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
+                    isActive
+                      ? 'bg-white text-black shadow-sm'
+                      : 'text-white/70 hover:text-white hover:bg-white/10'
+                  )}
+                >
+                  <Icon className="size-4" />
+                  <span>{label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
 
-export default Nav
+        {/* Mobile Dropdown */}
+        {navOpen && (
+          <div className="md:hidden absolute top-14 right-0 w-52 rounded-2xl border border-white/10 bg-black/90 backdrop-blur-xl p-2 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
+            <ul className="flex flex-col gap-1">
+              {NAV_ITEMS.map(({ id, label, href, icon: Icon }) => {
+                const isActive = currentSection === id;
+                return (
+                  <li key={id}>
+                    <a
+                      href={href}
+                      onClick={() => handleSelect(id)}
+                      className={cn(
+                        'flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-white text-black'
+                          : 'text-white/75 hover:text-white hover:bg-white/10'
+                      )}
+                    >
+                      <Icon className="size-4" />
+                      <span>{label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+};
+
+export default Nav;
