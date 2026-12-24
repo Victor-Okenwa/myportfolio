@@ -322,8 +322,8 @@ const Home = () => {
 
                 <div className="flex gap-3 flex-wrap pt-2">
                   <Button asChild className="rounded-full bg-white text-black hover:bg-white/90 px-6">
-                    <a target="_blank" rel="noopener" href="https://open-vsx.org/extension/morse-code/code-to-play" className="flex items-center gap-1.5">
-                      Marketplace <ArrowUpRight className="size-4" />
+                    <a target="_blank" rel="noopener" href="https://code-to-play.com" className="flex items-center gap-1.5">
+                      Visit Website <ArrowUpRight className="size-4" />
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="rounded-full bg-transparent border-white/20 hover:bg-white/10 px-6">
