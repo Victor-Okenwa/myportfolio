@@ -6,6 +6,7 @@ import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { ArrowUpRight, ChevronDownCircleIcon, FileBadge2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
+import { ScrollSpyHud } from './ScrollSpyHud';
 
 
 const toolsColor = {
@@ -53,6 +54,7 @@ const Home = () => {
 
   return (
     <main className="overflow-x-hidden">
+      <ScrollSpyHud />
       <section id='home' className="relative min-h-screen w-screen bg-cover bg-center bg-fixed bg-[url('/images/codingman2.jpg')]">
         <div className="absolute top-0 bottom-0 bg-primary-foreground/80 backdrop-blur-xs w-full min-h-screen"></div>
         <div className="text-center px-[0.6px] absolute w-[95%] h-full flex justify-center items-center flex-col">
